@@ -108,7 +108,7 @@
           </li>
           <li class="flex gap-3">
             <span class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 h-fit">02</span>
-            <span><strong class="text-zinc-950 dark:text-zinc-50">Hide your personal email:</strong> Go to <strong>Settings &rarr; Emails</strong> and enable <em>"Keep my email addresses private"</em> before making public commits.</span>
+            <span><strong class="text-zinc-950 dark:text-zinc-50">Hide your personal email:</strong> Go to <strong>Settings &rarr; Emails</strong> and enable both <em>"Keep my email addresses private"</em> and <em>"Block command line pushes that expose my email"</em> before making commits.</span>
           </li>
           <li class="flex gap-3">
             <span class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 h-fit">03</span>
@@ -119,6 +119,11 @@
             <span><strong class="text-zinc-950 dark:text-zinc-50">Publish live:</strong> Open repo <strong>Settings &rarr; Pages</strong>, set Source to <strong>Deploy from a branch (<code class="font-mono text-xs">main</code>)</strong>, and save to get your live URL.</span>
           </li>
         </ol>
+
+        <!-- Security Warning: Public Repo Secrets -->
+        <div class="rounded-md border border-amber-300/80 dark:border-amber-800/70 bg-amber-50/70 dark:bg-amber-950/30 p-3 text-xs sm:text-sm text-zinc-800 dark:text-zinc-200">
+          <strong class="font-semibold text-zinc-950 dark:text-zinc-50">Security rule:</strong> Never put API keys, tokens, or secrets in a Public repo (for example, <strong>MYOB</strong>, <strong>CRM</strong>, or AI API keys inside <code class="font-mono text-xs px-1 py-0.5 rounded bg-amber-100/80 dark:bg-amber-900/50">index.html</code>)—bots scrape public repositories within minutes.
+        </div>
 
         <!-- Sub-callout: Giving ChatGPT Access to GitHub + Walkthrough Video -->
         <div class="rounded-md border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 p-3.5 sm:p-4 space-y-3">
@@ -234,10 +239,10 @@
             <h3 class="font-semibold text-sm sm:text-base">Iterate Safely: PDD First &rarr; Branch &rarr; Merge (Rollback Anytime)</h3>
           </div>
           <p class="text-sm text-zinc-600 dark:text-zinc-400">
-            Avoid improvising big edits directly on <code class="font-mono text-xs px-1 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800">main</code>. Update <code class="font-mono text-xs px-1 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800">PDD.md</code> for <code class="font-mono text-xs">v1.1</code> first &rarr; create a new GitHub branch (e.g. <code class="font-mono text-xs">feature-v1.1</code>) &rarr; build &amp; test &rarr; merge back to <code class="font-mono text-xs">main</code>.
+            Avoid improvising big edits directly on <code class="font-mono text-xs px-1 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800">main</code>. Update <code class="font-mono text-xs px-1 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800">PDD.md</code> for <code class="font-mono text-xs">v1.1</code> first &rarr; create a new GitHub branch (e.g. <code class="font-mono text-xs">feature-v1.1</code>) &rarr; ship <strong>one small feature per branch/commit</strong> &rarr; test &amp; merge back to <code class="font-mono text-xs">main</code>.
           </p>
           <p class="text-sm text-zinc-600 dark:text-zinc-400 pt-1">
-            <strong class="text-zinc-900 dark:text-zinc-200">Version-control safety net:</strong> Because GitHub records every commit, you can revert to your last working version no matter what an AI edit breaks, and inspect line-by-line diffs to compare what changed between versions.
+            <strong class="text-zinc-900 dark:text-zinc-200">Version-control safety net:</strong> Keeping commits small makes line-by-line diffs easy to read, and because GitHub records every commit, you can revert to your last working version anytime an AI edit breaks something.
           </p>
         </div>
       </div>
@@ -268,7 +273,7 @@
             </div>
             <p class="font-mono text-xs text-zinc-500 dark:text-zinc-400 break-all">https://tailwindcss.com</p>
             <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed pt-1">
-              <strong>Why:</strong> Utility-first CSS directly in HTML. AI models write cleaner, mobile-responsive layouts in one file with zero separate stylesheets to debug.
+              <strong>Why:</strong> Utility-first CSS directly in HTML (via Play CDN for lightweight single-file apps; compiled for larger production apps). AI models write cleaner, mobile-responsive layouts with zero separate stylesheets to debug.
             </p>
           </div>
         </div>
