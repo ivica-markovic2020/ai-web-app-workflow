@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en" class="antialiased">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Build Web Apps with AI — Sample</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    // Apply saved or system theme before paint to prevent flash
+    (function () {
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="min-h-screen overflow-x-hidden bg-white text-zinc-950 dark:bg-zinc-950 dark:text-zinc-50 selection:bg-zinc-900 selection:text-white dark:selection:bg-zinc-100 dark:selection:text-zinc-900 transition-colors duration-150">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-20 border-b border-zinc-200 dark:border-zinc-800 bg-white/85 dark:bg-zinc-950/85 backdrop-blur">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="font-semibold text-sm sm:text-base tracking-tight truncate">AI Web App Workflow</span>
+        <span class="hidden sm:inline-flex items-center rounded-full border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 px-2.5 py-0.5 text-xs font-medium text-zinc-600 dark:text-zinc-400">
+          Built with this workflow
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <a
+          href="https://github.com/ivica-markovic2020/ai-web-app-workflow"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 h-9 px-3 rounded-md border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-xs font-medium text-zinc-700 dark:text-zinc-200 transition-colors"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+          </svg>
+          <span>View Source</span>
+        </a>
+
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-label="Toggle color theme"
+          class="inline-flex items-center justify-center h-9 w-9 rounded-md border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 transition-colors"
+        >
+          <!-- Sun icon (shown in dark mode) -->
+          <svg class="w-4 h-4 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m8.66-13.66l-.7.7M4.04 19.96l-.7.7M21 12h-1M4 12H3m16.96 7.96l-.7-.7M4.74 4.74l-.7-.7M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg class="w-4 h-4 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-10">
+
+    <!-- Intro -->
+    <section class="space-y-2">
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Build Web Apps with AI — Sample</h1>
+      <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400">
+        A concise playbook for designing, shipping, and iterating on web apps using a strict MVP doc, GitHub branches, and clean UI guardrails. This page was built and deployed using the exact steps below.
+      </p>
+    </section>
+
+    <!-- Section 1: GitHub Quickstart & ChatGPT Access -->
+    <section class="space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-semibold tracking-tight">1. GitHub Account &amp; Free Hosting Setup</h2>
+        <button
+          type="button"
+          data-copy="https://github.com"
+          class="copy-btn inline-flex items-center gap-1.5 h-8 px-2.5 rounded-md border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-xs font-mono text-zinc-700 dark:text-zinc-300 transition-colors"
+        >
+          <span>Copy github.com</span>
+        </button>
+      </div>
+
+      <div class="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/40 p-4 sm:p-5 space-y-4">
+        <ol class="space-y-3 text-sm text-zinc-700 dark:text-zinc-300">
+          <li class="flex gap-3">
+            <span class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 h-fit">01</span>
+            <span><strong class="text-zinc-950 dark:text-zinc-50">Create a free account</strong> at <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800">https://github.com</code>.</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 h-fit">02</span>
+            <span><strong class="text-zinc-950 dark:text-zinc-50">Hide your personal email:</strong> Go to <strong>Settings &rarr; Emails</strong> and enable <em>"Keep my email addresses private"</em> before making public commits.</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 h-fit">03</span>
+            <span><strong class="text-zinc-950 dark:text-zinc-50">Create a Public repository:</strong> Click <strong>New Repository</strong>, set visibility to <strong>Public</strong> (required for free GitHub Pages), and upload your <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800">index.html</code> to <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800">main</code>.</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 h-fit">04</span>
+            <span><strong class="text-zinc-950 dark:text-zinc-50">Publish live:</strong> Open repo <strong>Settings &rarr; Pages</strong>, set Source to <strong>Deploy from a branch (<code class="font-mono text-xs">main</code>)</strong>, and save to get your live URL.</span>
+          </li>
+        </ol>
+
+        <!-- Sub-callout: Giving ChatGPT Access to GitHub + Walkthrough Video -->
+        <div class="rounded-md border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 p-3.5 sm:p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-mono font-semibold uppercase tracking-wider px-2 py-0.5 rounded border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950">Optional AI Sync</span>
+              <h3 class="text-xs sm:text-sm font-semibold text-zinc-950 dark:text-zinc-50">Connecting ChatGPT to Your GitHub Repos</h3>
+            </div>
+            <a
+              href="https://www.youtube.com/watch?v=jPLOVPdAjK0"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 text-xs font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100 transition-colors"
+            >
+              <span>Open on YouTube</span>
+              <span aria-hidden="true">&nearr;</span>
+            </a>
+          </div>
+
+          <ul class="space-y-1.5 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 list-disc pl-4">
+            <li><strong class="text-zinc-900 dark:text-zinc-200">Authorize access:</strong> In ChatGPT, open <strong>Settings &rarr; Apps / Connected Apps &rarr; GitHub</strong> and click <strong>Connect</strong>.</li>
+            <li><strong class="text-zinc-900 dark:text-zinc-200">Read vs. Write:</strong> Standard ChatGPT chat reads and reviews your repo code; to have ChatGPT create branches, edit files, and push commits/PRs directly to GitHub, use <strong>ChatGPT Codex</strong> with the GitHub connector enabled.</li>
+          </ul>
+
+          <!-- Responsive 16:9 YouTube Embed -->
+          <div class="aspect-video w-full rounded-md overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-950">
+            <iframe
+              class="w-full h-full"
+              src="https://www.youtube.com/embed/jPLOVPdAjK0"
+              title="Connecting GitHub to ChatGPT walkthrough"
+              frameborder="0"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: 4-Step AI Workflow -->
+    <section class="space-y-3">
+      <h2 class="text-lg font-semibold tracking-tight">2. The 4-Step AI Build &amp; Iteration Flow</h2>
+
+      <div class="space-y-3">
+        <!-- Step 1 -->
+        <div class="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/40 p-4 sm:p-5 space-y-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold uppercase tracking-wider px-2 py-0.5 rounded border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 shrink-0">Step 1</span>
+            <h3 class="font-semibold text-sm sm:text-base">Lock an MVP-Only Product Design Doc (Iterative Chat)</h3>
+          </div>
+          <p class="text-sm text-zinc-600 dark:text-zinc-400">
+            Start in a dedicated planning chat. Tell the AI <strong>not</strong> to write code yet—have it ask clarifying questions over 2–3 rounds to cut feature bloat, lock architecture and mobile layout rules, and produce a concise <code class="font-mono text-xs px-1 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800">PDD.md</code> file.
+          </p>
+          <div class="rounded-md border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 p-3 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-medium text-zinc-500 dark:text-zinc-400">Starter Prompt (Planning Chat)</span>
+              <button
+                type="button"
+                data-copy="I want to build [describe web app idea] for [target user/goal]. Do NOT write any code yet. Act as a pragmatic product manager and help me draft a concise, mobile-friendly, MVP-only Product Design Doc (PDD). Ask me 3-5 clarifying questions about architecture, UI style, and must-have features vs. non-goals so we can iterate and lock the v1 spec together."
+                class="copy-btn inline-flex items-center h-7 px-2.5 rounded border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-xs font-medium transition-colors"
+              >
+                Copy Prompt
+              </button>
+            </div>
+            <p class="font-mono text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed break-words">
+              "I want to build [describe web app idea] for [target user/goal]. Do NOT write any code yet. Act as a pragmatic product manager and help me draft a concise, mobile-friendly, MVP-only Product Design Doc (PDD). Ask me 3-5 clarifying questions about architecture, UI style, and must-have features vs. non-goals so we can iterate and lock the v1 spec together."
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/40 p-4 sm:p-5 space-y-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold uppercase tracking-wider px-2 py-0.5 rounded border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 shrink-0">Step 2</span>
+            <h3 class="font-semibold text-sm sm:text-base">Build Strictly from the PDD</h3>
+          </div>
+          <p class="text-sm text-zinc-600 dark:text-zinc-400">
+            Open a fresh build chat or clean project folder, attach your saved <code class="font-mono text-xs px-1 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800">PDD.md</code>, and enforce strict scope guardrails so the AI doesn't invent extra features.
+          </p>
+          <div class="rounded-md border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 p-3 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-medium text-zinc-500 dark:text-zinc-400">Build Guardrail Prompt</span>
+              <button
+                type="button"
+                data-copy="Build strictly what is defined in the attached MVP Product Design Doc—nothing more. Do not add unrequested features or dependencies. If anything is ambiguous or requires changing scope, stop and ask me before writing code."
+                class="copy-btn inline-flex items-center h-7 px-2.5 rounded border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-xs font-medium transition-colors"
+              >
+                Copy Prompt
+              </button>
+            </div>
+            <p class="font-mono text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed break-words">
+              "Build strictly what is defined in the attached MVP Product Design Doc—nothing more. Do not add unrequested features or dependencies. If anything is ambiguous or requires changing scope, stop and ask me before writing code."
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/40 p-4 sm:p-5 space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold uppercase tracking-wider px-2 py-0.5 rounded border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 shrink-0">Step 3</span>
+            <h3 class="font-semibold text-sm sm:text-base">Ship <code class="font-mono text-xs">v1</code> to GitHub <code class="font-mono text-xs">main</code></h3>
+          </div>
+          <p class="text-sm text-zinc-600 dark:text-zinc-400">
+            Test locally on desktop and mobile widths, confirm every item in the PDD works, and push/upload to your GitHub <code class="font-mono text-xs px-1 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800">main</code> branch as your clean, working <code class="font-mono text-xs">v1</code> baseline.
+          </p>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/40 p-4 sm:p-5 space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold uppercase tracking-wider px-2 py-0.5 rounded border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 shrink-0">Step 4</span>
+            <h3 class="font-semibold text-sm sm:text-base">Iterate Safely: PDD First &rarr; Branch &rarr; Merge (Rollback Anytime)</h3>
+          </div>
+          <p class="text-sm text-zinc-600 dark:text-zinc-400">
+            Avoid improvising big edits directly on <code class="font-mono text-xs px-1 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800">main</code>. Update <code class="font-mono text-xs px-1 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800">PDD.md</code> for <code class="font-mono text-xs">v1.1</code> first &rarr; create a new GitHub branch (e.g. <code class="font-mono text-xs">feature-v1.1</code>) &rarr; build &amp; test &rarr; merge back to <code class="font-mono text-xs">main</code>.
+          </p>
+          <p class="text-sm text-zinc-600 dark:text-zinc-400 pt-1">
+            <strong class="text-zinc-900 dark:text-zinc-200">Version-control safety net:</strong> Because GitHub records every commit, you can revert to your last working version no matter what an AI edit breaks, and inspect line-by-line diffs to compare what changed between versions.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: UI Frameworks -->
+    <section class="space-y-3">
+      <div class="space-y-1">
+        <h2 class="text-lg font-semibold tracking-tight">3. The UI Stack (Copy &amp; Paste into Your Prompts)</h2>
+        <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">
+          This exact two-part stack (<strong class="text-zinc-900 dark:text-zinc-200">Tailwind CSS</strong> + <strong class="text-zinc-900 dark:text-zinc-200">shadcn/ui</strong> design guidelines) was used to build this webpage.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-3">
+        <!-- Tailwind -->
+        <div class="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/40 p-4 flex flex-col justify-between gap-3">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-semibold text-sm">Tailwind CSS</h3>
+              <button
+                type="button"
+                data-copy="https://tailwindcss.com"
+                class="copy-btn inline-flex items-center h-7 px-2.5 rounded border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-xs font-mono transition-colors"
+              >
+                Copy URL
+              </button>
+            </div>
+            <p class="font-mono text-xs text-zinc-500 dark:text-zinc-400 break-all">https://tailwindcss.com</p>
+            <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed pt-1">
+              <strong>Why:</strong> Utility-first CSS directly in HTML. AI models write cleaner, mobile-responsive layouts in one file with zero separate stylesheets to debug.
+            </p>
+          </div>
+        </div>
+
+        <!-- shadcn/ui -->
+        <div class="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/40 p-4 flex flex-col justify-between gap-3">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-semibold text-sm">shadcn/ui</h3>
+              <button
+                type="button"
+                data-copy="https://ui.shadcn.com"
+                class="copy-btn inline-flex items-center h-7 px-2.5 rounded border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-xs font-mono transition-colors"
+              >
+                Copy URL
+              </button>
+            </div>
+            <p class="font-mono text-xs text-zinc-500 dark:text-zinc-400 break-all">https://ui.shadcn.com</p>
+            <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed pt-1">
+              <strong>Why:</strong> Clean Zinc palette, crisp <code class="font-mono">1px</code> borders, and high-contrast typography so AI apps look like modern products instead of generic templates.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Combined Copy Block -->
+      <div class="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 p-4 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-medium text-zinc-500 dark:text-zinc-400">Ready-to-Paste UI &amp; Mobile Styling Rule (Add to Your PDD)</span>
+          <button
+            type="button"
+            data-copy="Style this web app following shadcn/ui visual guidelines (https://ui.shadcn.com) implemented with Tailwind CSS (https://tailwindcss.com). Use a clean neutral Zinc palette, subtle 1px borders, high-contrast typography, a mobile-first responsive layout (stack grids on small screens, 44px+ touch targets, no horizontal overflow), and a top-right Light/Dark mode toggle."
+            class="copy-btn inline-flex items-center h-7 px-2.5 rounded border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-xs font-medium transition-colors"
+          >
+            Copy UI Rule + URLs
+          </button>
+        </div>
+        <p class="font-mono text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed break-words">
+          "Style this web app following shadcn/ui visual guidelines (https://ui.shadcn.com) implemented with Tailwind CSS (https://tailwindcss.com). Use a clean neutral Zinc palette, subtle 1px borders, high-contrast typography, a mobile-first responsive layout (stack grids on small screens, 44px+ touch targets, no horizontal overflow), and a top-right Light/Dark mode toggle."
+        </p>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="pt-4 pb-8 border-t border-zinc-200 dark:border-zinc-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-zinc-500 dark:text-zinc-400">
+      <span>v1.0 &middot; Single-file HTML + Tailwind CSS</span>
+      <span>Designed with a locked MVP PDD before writing code.</span>
+    </footer>
+  </main>
+
+  <script>
+    // Theme Toggle
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
+
+    // One-Click Copy Buttons
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      const originalText = btn.innerText;
+      btn.addEventListener('click', async () => {
+        const text = btn.getAttribute('data-copy');
+        try {
+          await navigator.clipboard.writeText(text);
+          btn.innerText = 'Copied!';
+          setTimeout(() => { btn.innerText = originalText; }, 1600);
+        } catch {
+          const area = document.createElement('textarea');
+          area.value = text;
+          document.body.appendChild(area);
+          area.select();
+          document.execCommand('copy');
+          document.body.removeChild(area);
+          btn.innerText = 'Copied!';
+          setTimeout(() => { btn.innerText = originalText; }, 1600);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
