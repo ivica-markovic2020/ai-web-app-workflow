@@ -87,86 +87,9 @@
       </p>
     </section>
 
-    <!-- Section 1: GitHub Quickstart & ChatGPT Access -->
+    <!-- Section 1: 4-Step AI Workflow -->
     <section class="space-y-3">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="text-lg font-semibold tracking-tight">1. GitHub Account &amp; Free Hosting Setup</h2>
-        <button
-          type="button"
-          data-copy="https://github.com"
-          class="copy-btn inline-flex items-center gap-1.5 h-8 px-2.5 rounded-md border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-xs font-mono text-zinc-700 dark:text-zinc-300 transition-colors"
-        >
-          <span>Copy github.com</span>
-        </button>
-      </div>
-
-      <div class="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/40 p-4 sm:p-5 space-y-4">
-        <ol class="space-y-3 text-sm text-zinc-700 dark:text-zinc-300">
-          <li class="flex gap-3">
-            <span class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 h-fit">01</span>
-            <span><strong class="text-zinc-950 dark:text-zinc-50">Create a free account</strong> at <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800">https://github.com</code>.</span>
-          </li>
-          <li class="flex gap-3">
-            <span class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 h-fit">02</span>
-            <span><strong class="text-zinc-950 dark:text-zinc-50">Hide your personal email:</strong> Go to <strong>Settings &rarr; Emails</strong> and enable both <em>"Keep my email addresses private"</em> and <em>"Block command line pushes that expose my email"</em> before making commits.</span>
-          </li>
-          <li class="flex gap-3">
-            <span class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 h-fit">03</span>
-            <span><strong class="text-zinc-950 dark:text-zinc-50">Create a Public repository:</strong> Click <strong>New Repository</strong>, set visibility to <strong>Public</strong> (required for free GitHub Pages), and upload your <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800">index.html</code> to <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800">main</code>.</span>
-          </li>
-          <li class="flex gap-3">
-            <span class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 h-fit">04</span>
-            <span><strong class="text-zinc-950 dark:text-zinc-50">Publish live:</strong> Open repo <strong>Settings &rarr; Pages</strong>, set Source to <strong>Deploy from a branch (<code class="font-mono text-xs">main</code>)</strong>, and save to get your live URL.</span>
-          </li>
-        </ol>
-
-        <!-- Security Warning: Public Repo Secrets -->
-        <div class="rounded-md border border-amber-300/80 dark:border-amber-800/70 bg-amber-50/70 dark:bg-amber-950/30 p-3 text-xs sm:text-sm text-zinc-800 dark:text-zinc-200">
-          <strong class="font-semibold text-zinc-950 dark:text-zinc-50">Security rule:</strong> Never put API keys, tokens, or secrets in a Public repo (for example, <strong>MYOB</strong>, <strong>CRM</strong>, or AI API keys inside <code class="font-mono text-xs px-1 py-0.5 rounded bg-amber-100/80 dark:bg-amber-900/50">index.html</code>)—bots scrape public repositories within minutes.
-        </div>
-
-        <!-- Sub-callout: Giving ChatGPT Access to GitHub + Walkthrough Video -->
-        <div class="rounded-md border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 p-3.5 sm:p-4 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <span class="text-xs font-mono font-semibold uppercase tracking-wider px-2 py-0.5 rounded border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950">Optional AI Sync</span>
-              <h3 class="text-xs sm:text-sm font-semibold text-zinc-950 dark:text-zinc-50">Connecting ChatGPT to Your GitHub Repos</h3>
-            </div>
-            <a
-              href="https://www.youtube.com/watch?v=jPLOVPdAjK0"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-1 text-xs font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100 transition-colors"
-            >
-              <span>Open on YouTube</span>
-              <span aria-hidden="true">&nearr;</span>
-            </a>
-          </div>
-
-          <ul class="space-y-1.5 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 list-disc pl-4">
-            <li><strong class="text-zinc-900 dark:text-zinc-200">Authorize access:</strong> In ChatGPT, open <strong>Settings &rarr; Apps / Connected Apps &rarr; GitHub</strong> and click <strong>Connect</strong>.</li>
-            <li><strong class="text-zinc-900 dark:text-zinc-200">Read vs. Write:</strong> Standard ChatGPT chat reads and reviews your repo code; to have ChatGPT create branches, edit files, and push commits/PRs directly to GitHub, use <strong>ChatGPT Codex</strong> with the GitHub connector enabled.</li>
-          </ul>
-
-          <!-- Responsive 16:9 YouTube Embed -->
-          <div class="aspect-video w-full rounded-md overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-950">
-            <iframe
-              class="w-full h-full"
-              src="https://www.youtube.com/embed/jPLOVPdAjK0"
-              title="Connecting GitHub to ChatGPT walkthrough"
-              frameborder="0"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowfullscreen
-            ></iframe>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 2: 4-Step AI Workflow -->
-    <section class="space-y-3">
-      <h2 class="text-lg font-semibold tracking-tight">2. The 4-Step AI Build &amp; Iteration Flow</h2>
+      <h2 class="text-lg font-semibold tracking-tight">1. The 4-Step AI Build &amp; Iteration Flow</h2>
 
       <div class="space-y-3">
         <!-- Step 1 -->
@@ -221,19 +144,99 @@
           </div>
         </div>
 
-        <!-- Step 3 -->
-        <div class="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/40 p-4 sm:p-5 space-y-2">
-          <div class="flex items-center gap-2">
-            <span class="text-xs font-mono font-semibold uppercase tracking-wider px-2 py-0.5 rounded border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 shrink-0">Step 3</span>
-            <h3 class="font-semibold text-sm sm:text-base">Ship <code class="font-mono text-xs">v1</code> to GitHub <code class="font-mono text-xs">main</code></h3>
+        <!-- Step 3 (with Nested Sub-Step: GitHub Account & Free Hosting Setup) -->
+        <div class="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/40 p-4 sm:p-5 space-y-4">
+          <div class="space-y-2">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-mono font-semibold uppercase tracking-wider px-2 py-0.5 rounded border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 shrink-0">Step 3</span>
+              <h3 class="font-semibold text-sm sm:text-base">Ship <code class="font-mono text-xs">v1</code> to GitHub <code class="font-mono text-xs">main</code></h3>
+            </div>
+            <p class="text-sm text-zinc-600 dark:text-zinc-400">
+              Test locally on desktop and mobile widths, confirm every item in the PDD works, and push/upload to your GitHub <code class="font-mono text-xs px-1 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800">main</code> branch as your clean, working <code class="font-mono text-xs">v1</code> baseline.
+            </p>
           </div>
-          <p class="text-sm text-zinc-600 dark:text-zinc-400">
-            Test locally on desktop and mobile widths, confirm every item in the PDD works, and push/upload to your GitHub <code class="font-mono text-xs px-1 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800">main</code> branch as your clean, working <code class="font-mono text-xs">v1</code> baseline.
-          </p>
+
+          <!-- Sub-Step: GitHub Account & Free Hosting Setup -->
+          <div class="rounded-md border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/70 p-3.5 sm:p-4 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-mono font-semibold uppercase tracking-wider px-2 py-0.5 rounded border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 shrink-0">Sub-Step</span>
+                <h4 class="text-sm font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">GitHub Account &amp; Free Hosting Setup</h4>
+              </div>
+              <button
+                type="button"
+                data-copy="https://github.com"
+                class="copy-btn inline-flex items-center gap-1.5 h-8 px-2.5 rounded-md border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-xs font-mono text-zinc-700 dark:text-zinc-300 transition-colors"
+              >
+                <span>Copy github.com</span>
+              </button>
+            </div>
+
+            <ol class="space-y-3 text-sm text-zinc-700 dark:text-zinc-300">
+              <li class="flex gap-3">
+                <span class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-zinc-200/70 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 h-fit">01</span>
+                <span><strong class="text-zinc-950 dark:text-zinc-50">Create a free account</strong> at <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-zinc-200/70 dark:bg-zinc-800">https://github.com</code>.</span>
+              </li>
+              <li class="flex gap-3">
+                <span class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-zinc-200/70 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 h-fit">02</span>
+                <span><strong class="text-zinc-950 dark:text-zinc-50">Hide your personal email:</strong> Go to <strong>Settings &rarr; Emails</strong> and enable both <em>"Keep my email addresses private"</em> and <em>"Block command line pushes that expose my email"</em> before making commits.</span>
+              </li>
+              <li class="flex gap-3">
+                <span class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-zinc-200/70 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 h-fit">03</span>
+                <span><strong class="text-zinc-950 dark:text-zinc-50">Create a Public repository:</strong> Click <strong>New Repository</strong>, set visibility to <strong>Public</strong> (required for free GitHub Pages), and upload your <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-zinc-200/70 dark:bg-zinc-800">index.html</code> to <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-zinc-200/70 dark:bg-zinc-800">main</code>.</span>
+              </li>
+              <li class="flex gap-3">
+                <span class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-zinc-200/70 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 h-fit">04</span>
+                <span><strong class="text-zinc-950 dark:text-zinc-50">Publish live:</strong> Open repo <strong>Settings &rarr; Pages</strong>, set Source to <strong>Deploy from a branch (<code class="font-mono text-xs">main</code>)</strong>, and save to get your live URL.</span>
+              </li>
+            </ol>
+
+            <!-- Security Warning: Public Repo Secrets -->
+            <div class="rounded-md border border-amber-300/80 dark:border-amber-800/70 bg-amber-50/70 dark:bg-amber-950/30 p-3 text-xs sm:text-sm text-zinc-800 dark:text-zinc-200">
+              <strong class="font-semibold text-zinc-950 dark:text-zinc-50">Security rule:</strong> Never put API keys, tokens, or secrets in a Public repo (for example, <strong>MYOB</strong>, <strong>CRM</strong>, or AI API keys inside <code class="font-mono text-xs px-1 py-0.5 rounded bg-amber-100/80 dark:bg-amber-900/50">index.html</code>)—bots scrape public repositories within minutes.
+            </div>
+
+            <!-- Sub-callout: Giving ChatGPT Access to GitHub + Walkthrough Video -->
+            <div class="rounded-md border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-3.5 sm:p-4 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-mono font-semibold uppercase tracking-wider px-2 py-0.5 rounded border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900">Optional AI Sync</span>
+                  <h5 class="text-xs sm:text-sm font-semibold text-zinc-950 dark:text-zinc-50">Connecting ChatGPT to Your GitHub Repos</h5>
+                </div>
+                <a
+                  href="https://www.youtube.com/watch?v=jPLOVPdAjK0"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 text-xs font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100 transition-colors"
+                >
+                  <span>Open on YouTube</span>
+                  <span aria-hidden="true">&nearr;</span>
+                </a>
+              </div>
+
+              <ul class="space-y-1.5 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 list-disc pl-4">
+                <li><strong class="text-zinc-900 dark:text-zinc-200">Authorize access:</strong> In ChatGPT, open <strong>Settings &rarr; Apps / Connected Apps &rarr; GitHub</strong> and click <strong>Connect</strong>.</li>
+                <li><strong class="text-zinc-900 dark:text-zinc-200">Read vs. Write:</strong> Standard ChatGPT chat reads and reviews your repo code; to have ChatGPT create branches, edit files, and push commits/PRs directly to GitHub, use <strong>ChatGPT Codex</strong> with the GitHub connector enabled.</li>
+              </ul>
+
+              <!-- Responsive 16:9 YouTube Embed -->
+              <div class="aspect-video w-full rounded-md overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-950">
+                <iframe
+                  class="w-full h-full"
+                  src="https://www.youtube.com/embed/jPLOVPdAjK0"
+                  title="Connecting GitHub to ChatGPT walkthrough"
+                  frameborder="0"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen
+                ></iframe>
+              </div>
+            </div>
+          </div>
         </div>
 
         <!-- Step 4 -->
-        <div class="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/40 p-4 sm:p-5 space-y-2">
+        <div class="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/40 p-4 sm:p-5 space-y-3">
           <div class="flex items-center gap-2">
             <span class="text-xs font-mono font-semibold uppercase tracking-wider px-2 py-0.5 rounded border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 shrink-0">Step 4</span>
             <h3 class="font-semibold text-sm sm:text-base">Iterate Safely: PDD First &rarr; Branch &rarr; Merge (Rollback Anytime)</h3>
@@ -241,17 +244,33 @@
           <p class="text-sm text-zinc-600 dark:text-zinc-400">
             Avoid improvising big edits directly on <code class="font-mono text-xs px-1 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800">main</code>. Update <code class="font-mono text-xs px-1 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800">PDD.md</code> for <code class="font-mono text-xs">v1.1</code> first &rarr; create a new GitHub branch (e.g. <code class="font-mono text-xs">feature-v1.1</code>) &rarr; ship <strong>one small feature per branch/commit</strong> &rarr; test &amp; merge back to <code class="font-mono text-xs">main</code>.
           </p>
-          <p class="text-sm text-zinc-600 dark:text-zinc-400 pt-1">
+          <p class="text-sm text-zinc-600 dark:text-zinc-400">
             <strong class="text-zinc-900 dark:text-zinc-200">Version-control safety net:</strong> Keeping commits small makes line-by-line diffs easy to read, and because GitHub records every commit, you can revert to your last working version anytime an AI edit breaks something.
           </p>
+
+          <div class="rounded-md border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 p-3 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-medium text-zinc-500 dark:text-zinc-400">Example Prompt (Branch Iteration)</span>
+              <button
+                type="button"
+                data-copy="We are iterating to v1.1 using a strict branch workflow. Do NOT edit `main` directly and do NOT write code yet:&#10;1. Help me update `PDD.md` to v1.1 for this change: [describe your v1.1 change].&#10;2. Once I lock PDD v1.1, create a branch named `feature-v1.1`, push the updated `PDD.md` and `index.html` to that branch, and open a Pull Request so I can inspect the diff before merging to `main`."
+                class="copy-btn inline-flex items-center h-7 px-2.5 rounded border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-xs font-medium transition-colors"
+              >
+                Copy Prompt
+              </button>
+            </div>
+            <p class="font-mono text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed break-words whitespace-pre-line">We are iterating to v1.1 using a strict branch workflow. Do NOT edit `main` directly and do NOT write code yet:
+1. Help me update `PDD.md` to v1.1 for this change: [describe your v1.1 change].
+2. Once I lock PDD v1.1, create a branch named `feature-v1.1`, push the updated `PDD.md` and `index.html` to that branch, and open a Pull Request so I can inspect the diff before merging to `main`.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 3: UI Frameworks -->
+    <!-- Section 2: UI Frameworks -->
     <section class="space-y-3">
       <div class="space-y-1">
-        <h2 class="text-lg font-semibold tracking-tight">3. The UI Stack (Copy &amp; Paste into Your Prompts)</h2>
+        <h2 class="text-lg font-semibold tracking-tight">2. The UI Stack (Copy &amp; Paste into Your Prompts)</h2>
         <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">
           This exact two-part stack (<strong class="text-zinc-900 dark:text-zinc-200">Tailwind CSS</strong> + <strong class="text-zinc-900 dark:text-zinc-200">shadcn/ui</strong> design guidelines) was used to build this webpage.
         </p>
@@ -319,7 +338,7 @@
 
     <!-- Footer -->
     <footer class="pt-4 pb-8 border-t border-zinc-200 dark:border-zinc-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-zinc-500 dark:text-zinc-400">
-      <span>v1.0 &middot; Single-file HTML + Tailwind CSS</span>
+      <span>v1.1 &middot; Single-file HTML + Tailwind CSS</span>
       <span>Designed with a locked MVP PDD before writing code.</span>
     </footer>
   </main>
